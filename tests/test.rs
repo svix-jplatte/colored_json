@@ -6,9 +6,6 @@ use std::result::Result;
 
 #[test]
 fn test_display_json_value() -> Result<(), Box<dyn Error>> {
-    #[cfg(windows)]
-    let _res = enable_ansi_support();
-
     let data = json!({
       "name": "John Doe",
       "age": 43,
@@ -26,9 +23,6 @@ fn test_display_json_value() -> Result<(), Box<dyn Error>> {
 
 #[test]
 fn test_trait() -> Result<(), Box<dyn Error>> {
-    #[cfg(windows)]
-    let _res = enable_ansi_support();
-
     println!(
         "\n{}",
         r#"{
@@ -70,9 +64,6 @@ fn test_trait_err() -> Result<(), Box<dyn Error>> {
 
 #[test]
 fn test_trait_color_off() -> Result<(), Box<dyn Error>> {
-    #[cfg(windows)]
-    let _res = enable_ansi_support();
-
     println!(
         "\n{}",
         r#"{
@@ -92,9 +83,6 @@ fn test_trait_color_off() -> Result<(), Box<dyn Error>> {
 
 #[test]
 fn test_trait_styler() -> Result<(), Box<dyn Error>> {
-    #[cfg(windows)]
-    let _res = enable_ansi_support();
-
     println!(
         "\n{}",
         r#"{
@@ -110,12 +98,12 @@ fn test_trait_styler() -> Result<(), Box<dyn Error>> {
         .to_colored_json_with_styler(
             ColorMode::default().eval(),
             Styler {
-                key: Style::new(Color::Green),
-                string_value: Style::new(Color::Blue).bold(),
-                integer_value: Style::new(Color::Magenta).bold(),
-                float_value: Style::new(Color::Magenta).italic(),
-                object_brackets: Style::new(Color::Yellow).bold(),
-                array_brackets: Style::new(Color::Cyan).bold(),
+                key: Color::Green.foreground(),
+                string_value: Color::Blue.bold(),
+                integer_value: Color::Magenta.bold(),
+                float_value: Color::Magenta.italic(),
+                object_brackets: Color::Yellow.bold(),
+                array_brackets: Color::Cyan.bold(),
                 ..Default::default()
             },
         )?
@@ -125,9 +113,6 @@ fn test_trait_styler() -> Result<(), Box<dyn Error>> {
 
 #[test]
 fn test_trait_styler_color_off() -> Result<(), Box<dyn Error>> {
-    #[cfg(windows)]
-    let _res = enable_ansi_support();
-
     println!(
         "\n{}",
         r#"{
@@ -143,12 +128,12 @@ fn test_trait_styler_color_off() -> Result<(), Box<dyn Error>> {
         .to_colored_json_with_styler(
             ColorMode::Off,
             Styler {
-                key: Style::new(Color::Green),
-                string_value: Style::new(Color::Blue).bold(),
-                integer_value: Style::new(Color::Magenta).bold(),
-                float_value: Style::new(Color::Magenta).italic(),
-                object_brackets: Style::new(Color::Yellow).bold(),
-                array_brackets: Style::new(Color::Cyan).bold(),
+                key: Color::Green.foreground(),
+                string_value: Color::Blue.bold(),
+                integer_value: Color::Magenta.bold(),
+                float_value: Color::Magenta.italic(),
+                object_brackets: Color::Yellow.bold(),
+                array_brackets: Color::Cyan.bold(),
                 ..Default::default()
             },
         )?
@@ -158,9 +143,6 @@ fn test_trait_styler_color_off() -> Result<(), Box<dyn Error>> {
 
 #[test]
 fn test_writer() -> Result<(), Box<dyn Error>> {
-    #[cfg(windows)]
-    let _res = enable_ansi_support();
-
     let data = json!({
       "name": "John Doe",
       "age": 43,
@@ -181,18 +163,15 @@ fn test_writer() -> Result<(), Box<dyn Error>> {
 
 #[test]
 fn test_styler() -> Result<(), Box<dyn Error>> {
-    #[cfg(windows)]
-    let _res = enable_ansi_support();
-
     let f = ColoredFormatter::with_styler(
         PrettyFormatter::new(),
         Styler {
-            key: Style::new(Color::Green),
-            string_value: Style::new(Color::Blue).bold(),
-            integer_value: Style::new(Color::Magenta).bold(),
-            float_value: Style::new(Color::Magenta).italic(),
-            object_brackets: Style::new(Color::Yellow).bold(),
-            array_brackets: Style::new(Color::Cyan).bold(),
+            key: Color::Green.foreground(),
+            string_value: Color::Blue.bold(),
+            integer_value: Color::Magenta.bold(),
+            float_value: Color::Magenta.italic(),
+            object_brackets: Color::Yellow.bold(),
+            array_brackets: Color::Cyan.bold(),
             ..Default::default()
         },
     );
@@ -222,18 +201,15 @@ fn test_styler() -> Result<(), Box<dyn Error>> {
 
 #[test]
 fn test_styler_no_color() -> Result<(), Box<dyn Error>> {
-    #[cfg(windows)]
-    let _res = enable_ansi_support();
-
     let f = ColoredFormatter::with_styler(
         PrettyFormatter::new(),
         Styler {
-            key: Style::new(Color::Green),
-            string_value: Style::new(Color::Blue).bold(),
-            integer_value: Style::new(Color::Magenta).bold(),
-            float_value: Style::new(Color::Magenta).italic(),
-            object_brackets: Style::new(Color::Yellow).bold(),
-            array_brackets: Style::new(Color::Cyan).bold(),
+            key: Color::Green.foreground(),
+            string_value: Color::Blue.bold(),
+            integer_value: Color::Magenta.bold(),
+            float_value: Color::Magenta.italic(),
+            object_brackets: Color::Yellow.bold(),
+            array_brackets: Color::Cyan.bold(),
             ..Default::default()
         },
     );
@@ -266,15 +242,12 @@ fn test_styler_no_color() -> Result<(), Box<dyn Error>> {
 
 #[test]
 fn test_styler_compact() -> Result<(), Box<dyn Error>> {
-    #[cfg(windows)]
-    let _res = enable_ansi_support();
-
     let f = ColoredFormatter::with_styler(
         CompactFormatter {},
         Styler {
-            key: Style::new(Color::Green),
-            string_value: Style::new(Color::Blue).bold(),
-            integer_value: Style::new(Color::Blue).bold(),
+            key: Color::Green.foreground(),
+            string_value: Color::Blue.bold(),
+            integer_value: Color::Blue.bold(),
             ..Default::default()
         },
     );
@@ -303,9 +276,6 @@ fn test_styler_compact() -> Result<(), Box<dyn Error>> {
 
 #[test]
 fn test_serializes() -> Result<(), Box<dyn Error>> {
-    #[cfg(windows)]
-    let _res = enable_ansi_support();
-
     #[derive(serde::Serialize)]
     struct Data<'a> {
         name: &'a str,

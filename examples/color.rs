@@ -3,9 +3,6 @@ use colored_json;
 use colored_json::prelude::*;
 
 fn main() -> Result<(), Box<dyn ::std::error::Error>> {
-    #[cfg(windows)]
-    let _enabled = colored_json::enable_ansi_support();
-
     println!(
         "{}",
         r#"{
