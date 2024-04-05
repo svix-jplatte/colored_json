@@ -169,7 +169,7 @@ impl Default for Styler {
             integer_value: Style::new(),
             float_value: Style::new(),
             bool_value: Style::new(),
-            nil_value: Style::new(),
+            nil_value: Style::new().bright_black().bold(),
             string_include_quotation: true,
         }
     }
@@ -744,7 +744,7 @@ impl ColorMode {
     pub fn should_colorize(output: Output) -> bool {
         // check if `NO_COLOR` is present and not empty
         if var_os("NO_COLOR")
-            .filter(|value| value.is_empty())
+            .filter(|value| !value.is_empty())
             .is_some()
         {
             // color is requested to be off

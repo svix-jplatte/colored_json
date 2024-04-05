@@ -12,7 +12,8 @@ fn main() -> Result<(), Box<dyn ::std::error::Error>> {
               ],
               "float": 3.1415926,
               "integer": 4398798674962568,
-              "string": "string"
+              "string": "string",
+              "null": null
            }
         "#
         .to_colored_json_auto()?
