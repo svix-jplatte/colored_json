@@ -120,10 +120,11 @@
 
 use serde::Serialize;
 use serde_json::ser::Formatter;
-pub use serde_json::ser::{CompactFormatter, PrettyFormatter};
 use serde_json::value::Value;
+use std::env::var_os;
 use std::io::{self, IsTerminal};
 
+pub use serde_json::ser::{CompactFormatter, PrettyFormatter};
 pub use yansi::{Color, Paint, Style};
 
 pub mod prelude {
@@ -739,8 +740,17 @@ impl ColorMode {
         }
     }
 
-    /// indicates, if the `output` is a capable of displaying colors
+    /// indicates, if the `output` is capable of displaying colors and if `NO_COLOR` is not active.
     pub fn should_colorize(output: Output) -> bool {
+        // check if `NO_COLOR` is present and not empty
+        if var_os("NO_COLOR")
+            .filter(|value| value.is_empty())
+            .is_some()
+        {
+            // color is requested to be off
+            return false;
+        }
+
         Self::is_tty(output)
     }
 
