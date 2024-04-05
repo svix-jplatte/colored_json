@@ -42,9 +42,6 @@ fn test_trait() -> Result<(), Box<dyn Error>> {
 
 #[test]
 fn test_trait_err() -> Result<(), Box<dyn Error>> {
-    #[cfg(windows)]
-    let _res = enable_ansi_support();
-
     eprintln!(
         "\n{}",
         r#"{
