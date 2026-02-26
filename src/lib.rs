@@ -523,6 +523,18 @@ where
     {
         self.formatter.write_raw_fragment(writer, fragment)
     }
+
+    fn write_byte_array<W>(&mut self, writer: &mut W, value: &[u8]) -> io::Result<()>
+    where
+        W: ?Sized + io::Write,
+    {
+        let style = if self.in_object_key {
+            self.styler.key
+        } else {
+            self.styler.string_value
+        };
+        colored(writer, style, |w| self.formatter.write_byte_array(w, value))
+    }
 }
 
 /// Trait to add json coloring for all `AsRef<str>` like `String` and `&str`
